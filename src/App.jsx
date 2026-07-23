@@ -13,7 +13,9 @@ import Footer from './components/Footer';
 import ResumeModal from './components/ResumeModal';
 
 export default function App() {
-  const [isResumeOpen, setIsResumeOpen] = useState(false);
+  const handleResumeOpen = () => {
+  window.open("/BhoomiDevopsResume.pdf", "_blank");
+};
 
   return (
     <div className="relative min-h-screen bg-background text-primary selection:bg-accent-primary/30 selection:text-primary">
@@ -22,23 +24,17 @@ export default function App() {
 
       {/* Main Layout Content */}
       <div className="relative z-10">
-        <Navbar onOpenResume={() => setIsResumeOpen(true)} />
-        <Hero onOpenResume={() => setIsResumeOpen(true)} />
+        <Navbar onOpenResume={handleResumeOpen} />
+        <Hero onOpenResume={handleResumeOpen} />
         <TechStack />
         <JourneyTimeline />
         <Deployments />
         <Experience />
         <Certifications />
         <GithubSection />
-        <Contact onOpenResume={() => setIsResumeOpen(true)} />
+        <Contact onOpenResume={handleResumeOpen} />
         <Footer />
       </div>
-
-      {/* Resume Preview Modal */}
-      <ResumeModal
-        isOpen={isResumeOpen}
-        onClose={() => setIsResumeOpen(false)}
-      />
     </div>
   );
 }
